@@ -18,7 +18,8 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     background: radial-gradient(circle, #302052, #10091f 75%);
     font-family: Arial, sans-serif;
     color: white;
@@ -41,6 +42,7 @@ body {
     padding: 25px;
     width: 100%;
     max-width: 650px;
+    margin: auto;
 }
 
 h1 {
@@ -48,9 +50,10 @@ h1 {
     font-weight: 900;
     letter-spacing: 15px;
     color: #fff0fa;
-    text-shadow: 0 0 15px #ff8bd8,
-                 0 0 35px #ff4fc3,
-                 0 0 75px #bd38ff;
+    text-shadow:
+        0 0 15px #ff8bd8,
+        0 0 35px #ff4fc3,
+        0 0 75px #bd38ff;
     animation: appear 2s ease;
 }
 
@@ -92,7 +95,8 @@ button:hover {
     animation: pulse 2s infinite;
 }
 
-#lockScreen h2 {
+#lockScreen h2,
+#finalLock h2 {
     color: #ff9bd8;
     font-size: 30px;
     margin-bottom: 12px;
@@ -106,7 +110,8 @@ button:hover {
     line-height: 1.6;
 }
 
-#passwordInput {
+#passwordInput,
+#finalPassword {
     display: block;
     width: 100%;
     max-width: 260px;
@@ -118,20 +123,23 @@ button:hover {
     color: white;
     text-align: center;
     font-size: 18px;
-    letter-spacing: 4px;
+    letter-spacing: 3px;
     outline: none;
 }
 
-#passwordInput::placeholder {
+#passwordInput::placeholder,
+#finalPassword::placeholder {
     color: #c99bcf;
     letter-spacing: 2px;
 }
 
-#passwordInput:focus {
+#passwordInput:focus,
+#finalPassword:focus {
     box-shadow: 0 0 20px #ff3c9d88;
 }
 
-#errorMessage {
+#errorMessage,
+#finalError {
     color: #ff83b5;
     font-size: 13px;
     margin-top: 12px;
@@ -140,22 +148,26 @@ button:hover {
 
 /* SCREENS */
 
-#intro, #choices, #message, #secret, #finalSecret {
+#intro,
+#choices,
+#message,
+#secret,
+#finalLock,
+#finalSecret {
+    display: none;
     animation: appear 1s ease;
 }
 
-#intro, #choices, #message, #secret, #finalSecret {
-    display: none;
-}
-
-#message, #secret {
+#message,
+#secret {
     margin-top: 25px;
     color: #ffd6f0;
     font-size: 18px;
     line-height: 1.7;
 }
 
-#message h2, #secret h2 {
+#message h2,
+#secret h2 {
     color: #ff9bd8;
     margin-bottom: 12px;
     text-shadow: 0 0 15px #ff3c9d;
@@ -165,28 +177,36 @@ button:hover {
     font-size: 30px;
 }
 
-.small {
-    font-size: 12px;
-    color: #c99bcf;
-    margin-top: 30px;
+/* SECOND PASSWORD SCREEN */
+
+#finalLock {
+    margin-top: 25px;
 }
 
-#secretButton {
-    display: none;
-    border-color: #ffb5e6;
-    background: linear-gradient(135deg, #a52d87, #54258a);
-    animation: glow 2s infinite;
+#finalLock p {
+    color: #ffd6f0;
+    line-height: 1.7;
+    margin-bottom: 20px;
 }
 
-/* FINAL SECRET BUTTON */
+#finalLock .lockIcon {
+    font-size: 45px;
+}
 
+/* SECRET BUTTON */
+
+#secretButton,
 #finalSecretButton {
     border-color: #ffb5e6;
     background: linear-gradient(135deg, #a52d87, #54258a);
     animation: glow 2s infinite;
 }
 
-/* FINAL REVEAL */
+#secretButton {
+    display: none;
+}
+
+/* FINAL MESSAGE */
 
 #finalSecret {
     margin-top: 25px;
@@ -223,6 +243,12 @@ button:hover {
     font-size: 20px;
 }
 
+.small {
+    font-size: 12px;
+    color: #c99bcf;
+    margin-top: 30px;
+}
+
 /* FLOATING HEARTS */
 
 .floating {
@@ -237,13 +263,25 @@ button:hover {
 /* ANIMATIONS */
 
 @keyframes pulse {
-    0%, 100% { transform: scale(1); opacity: 0.18; }
-    50% { transform: scale(1.08); opacity: 0.3; }
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.18;
+    }
+    50% {
+        transform: scale(1.08);
+        opacity: 0.3;
+    }
 }
 
 @keyframes appear {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @keyframes floatUp {
@@ -254,8 +292,12 @@ button:hover {
 }
 
 @keyframes glow {
-    0%, 100% { box-shadow: 0 0 10px #ff3c9d; }
-    50% { box-shadow: 0 0 30px #ff3c9d; }
+    0%, 100% {
+        box-shadow: 0 0 10px #ff3c9d;
+    }
+    50% {
+        box-shadow: 0 0 30px #ff3c9d;
+    }
 }
 
 @media(max-width: 480px) {
@@ -281,7 +323,7 @@ button:hover {
 
 <div class="container">
 
-    <!-- PASSWORD SCREEN -->
+    <!-- FIRST PASSWORD -->
 
     <div id="lockScreen">
         <div class="lockIcon">🔐</div>
@@ -346,7 +388,7 @@ button:hover {
         </button>
     </div>
 
-    <!-- MESSAGES -->
+    <!-- ORIGINAL MESSAGES -->
 
     <div id="message">
         <h2 id="messageTitle"></h2>
@@ -354,7 +396,7 @@ button:hover {
         <button onclick="back()">Go back</button>
     </div>
 
-    <!-- FIRST SECRET MESSAGE -->
+    <!-- FIRST SECRET -->
 
     <div id="secret">
         <h2>HEY, MOMMY. 💗</h2>
@@ -384,9 +426,43 @@ button:hover {
         <button onclick="back()">Back to the choices</button>
     </div>
 
-    <!-- FINAL SECRET MESSAGE -->
+    <!-- SECOND PASSWORD -->
+
+    <div id="finalLock">
+
+        <div class="lockIcon">🔒</div>
+
+        <h2>One more thing...</h2>
+
+        <p>
+            There's one last secret waiting for you.
+            <br>
+            But you'll have to prove it's really you. ♡
+        </p>
+
+        <form onsubmit="unlockFinal(event)">
+            <input
+                type="password"
+                id="finalPassword"
+                placeholder="One last password..."
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit">Unlock the secret ♡</button>
+        </form>
+
+        <p id="finalError">
+            Hmm... that's not quite right. 😭
+        </p>
+
+        <button onclick="back()">Go back</button>
+    </div>
+
+    <!-- FINAL MESSAGE -->
 
     <div id="finalSecret">
+
         <h2>I FUCKING LOVE YOU. ❤️</h2>
 
         <p>
@@ -394,6 +470,7 @@ button:hover {
         </p>
 
         <button onclick="backToChoices()">♡</button>
+
     </div>
 
     <p class="small">made with a little bit of magic ♥</p>
@@ -402,10 +479,13 @@ button:hover {
 
 <script>
 
-// PASSWORD
+// PASSWORDS
+
 const correctPassword = "20050130";
+const finalPassword = "onlyyou";
 
 // MUSIC
+
 const music = document.getElementById("bgMusic");
 
 function startMusic() {
@@ -413,12 +493,13 @@ function startMusic() {
 
     if (music.paused) {
         music.play().catch(error => {
-            console.error("Music error:", error.name, error.message);
+            console.error("Music error:", error);
         });
     }
 }
 
-// SWITCH TO SECOND SONG
+// CHANGE TO SECOND SONG AT 2:04
+
 function changeMusic() {
 
     music.pause();
@@ -431,13 +512,14 @@ function changeMusic() {
         music.currentTime = 124;
 
         music.play().catch(error => {
-            console.error("Second song error:", error.name, error.message);
+            console.error("Second song error:", error);
         });
 
     }, { once: true });
 }
 
-// UNLOCK
+// FIRST PASSWORD
+
 function unlock(event) {
     event.preventDefault();
 
@@ -489,7 +571,8 @@ const messages = {
     6: "I don't know what the future has planned for us, but I do hope that someday we get to meet, spend time together, laugh at the dumbest things, and make memories instead of just talking through a screen. Maybe someday, we won't have to say goodnight from different places. I'd really like that. ♥"
 };
 
-// INTRO BUTTON
+// INTRO
+
 function start() {
     startMusic();
 
@@ -500,6 +583,7 @@ function start() {
 }
 
 // SHOW MESSAGES
+
 function showMessage(choice) {
 
     if (!visited.includes(choice)) {
@@ -520,6 +604,7 @@ function showMessage(choice) {
 }
 
 // FIRST SECRET
+
 function showSecret() {
     document.getElementById("choices").style.display = "none";
     document.getElementById("secret").style.display = "block";
@@ -528,24 +613,53 @@ function showSecret() {
     hearts();
 }
 
-// FINAL SECRET + CHANGE SONG
+// SHOW SECOND PASSWORD SCREEN
+
 function showFinalSecret() {
-
     document.getElementById("secret").style.display = "none";
-    document.getElementById("finalSecret").style.display = "block";
+    document.getElementById("finalLock").style.display = "block";
 
-    // Change song when the final message is revealed
-    changeMusic();
+    document.getElementById("finalPassword").value = "";
+    document.getElementById("finalError").style.display = "none";
 
-    hearts();
-    hearts();
     hearts();
 }
 
+// UNLOCK FINAL MESSAGE
+
+function unlockFinal(event) {
+    event.preventDefault();
+
+    const entered =
+        document.getElementById("finalPassword").value;
+
+    if (entered === finalPassword) {
+
+        document.getElementById("finalLock").style.display = "none";
+        document.getElementById("finalSecret").style.display = "block";
+
+        // Change song when final message is revealed
+        changeMusic();
+
+        hearts();
+        hearts();
+        hearts();
+
+    } else {
+
+        document.getElementById("finalError").style.display = "block";
+
+        document.getElementById("finalPassword").value = "";
+        document.getElementById("finalPassword").focus();
+    }
+}
+
 // BACK TO CHOICES
+
 function back() {
     document.getElementById("message").style.display = "none";
     document.getElementById("secret").style.display = "none";
+    document.getElementById("finalLock").style.display = "none";
     document.getElementById("finalSecret").style.display = "none";
 
     document.getElementById("choices").style.display = "block";
@@ -556,15 +670,24 @@ function backToChoices() {
 }
 
 // FLOATING HEARTS
+
 function hearts() {
+
     for (let i = 0; i < 12; i++) {
+
         setTimeout(() => {
+
             const heart = document.createElement("div");
 
             heart.className = "floating";
-            heart.innerHTML = ["♥", "♡", "✨", "💗"][Math.floor(Math.random() * 4)];
+
+            heart.innerHTML = ["♥", "♡", "✨", "💗"][
+                Math.floor(Math.random() * 4)
+            ];
+
             heart.style.left = Math.random() * 100 + "vw";
-            heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+            heart.style.animationDuration =
+                (3 + Math.random() * 3) + "s";
 
             document.body.appendChild(heart);
 

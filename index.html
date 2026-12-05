@@ -6,6 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>For YUYU ♥</title>
 
+    <audio id="bgMusic" loop preload="auto">
+    <source src="music/Memories(MP3_320K).mp3" type="audio/mpeg">
+</audio>
+
 <style>
 * {
     margin: 0;
@@ -80,11 +84,69 @@ button:hover {
     transform: translateY(-3px);
 }
 
+/* PASSWORD SCREEN */
+
+#lockScreen {
+    animation: appear 1s ease;
+}
+
+.lockIcon {
+    font-size: 55px;
+    margin-bottom: 20px;
+    animation: pulse 2s infinite;
+}
+
+#lockScreen h2 {
+    color: #ff9bd8;
+    font-size: 30px;
+    margin-bottom: 12px;
+    text-shadow: 0 0 15px #ff3c9d;
+}
+
+.lockText {
+    color: #e6b9e8;
+    margin-bottom: 25px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+#passwordInput {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    margin: 0 auto 12px;
+    padding: 14px;
+    border-radius: 25px;
+    border: 1px solid #ff83d0;
+    background: rgba(255,255,255,0.08);
+    color: white;
+    text-align: center;
+    font-size: 18px;
+    letter-spacing: 4px;
+    outline: none;
+}
+
+#passwordInput::placeholder {
+    color: #c99bcf;
+    letter-spacing: 2px;
+}
+
+#passwordInput:focus {
+    box-shadow: 0 0 20px #ff3c9d88;
+}
+
+#errorMessage {
+    color: #ff83b5;
+    font-size: 13px;
+    margin-top: 12px;
+    display: none;
+}
+
 #intro, #choices, #message, #secret {
     animation: appear 1s ease;
 }
 
-#choices, #message, #secret {
+#intro, #choices, #message, #secret {
     display: none;
 }
 
@@ -162,6 +224,40 @@ button:hover {
 
 <div class="container">
 
+    <!-- PASSWORD SCREEN -->
+
+    <div id="lockScreen">
+        <div class="lockIcon">🔐</div>
+
+        <h2>A little surprise awaits...</h2>
+
+        <p class="lockText">
+            Well, well, well...
+            <br>
+            Someone's trying to get in. 👀
+            <br><br>
+            Let's see if you know the secret.
+        </p>
+
+        <form onsubmit="unlock(event)">
+            <input
+                type="password"
+                id="passwordInput"
+                placeholder="Enter password"
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit">Unlock ♡</button>
+        </form>
+
+        <p id="errorMessage">
+            Nope! That's not it. Try again. 😭
+        </p>
+    </div>
+
+    <!-- ORIGINAL INTRO -->
+
     <div id="intro">
         <h1>YUYU</h1>
         <p class="subtitle">A LITTLE SOMETHING JUST FOR YOU ✨</p>
@@ -221,6 +317,33 @@ button:hover {
 </div>
 
 <script>
+
+// PASSWORD
+const correctPassword = "20050130";
+
+function unlock(event) {
+    event.preventDefault();
+
+    const enteredPassword =
+        document.getElementById("passwordInput").value;
+
+    if (enteredPassword === correctPassword) {
+
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("intro").style.display = "block";
+
+        hearts();
+
+    } else {
+
+        document.getElementById("errorMessage").style.display = "block";
+
+        document.getElementById("passwordInput").value = "";
+        document.getElementById("passwordInput").focus();
+    }
+}
+
+// ORIGINAL JAVASCRIPT
 
 let visited = [];
 
@@ -301,9 +424,11 @@ function hearts() {
     }
 }
 
+const music = document.getElementById("bgMusic");
+music.volume = 0.45;
+music.play().catch(error => console.log("Playback blocked:", error));
+
 </script>
 
 </body>
 </html>
-
-

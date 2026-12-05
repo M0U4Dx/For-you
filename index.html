@@ -257,7 +257,7 @@ button:hover {
         </p>
     </div>
 
-    <!-- ORIGINAL INTRO -->
+    <!-- INTRO -->
 
     <div id="intro">
         <h1>YUYU</h1>
@@ -328,7 +328,23 @@ button:hover {
 // PASSWORD
 const correctPassword = "20050130";
 
-// UNLOCK + START MUSIC
+// BACKGROUND MUSIC
+
+const music = document.getElementById("bgMusic");
+
+function startMusic() {
+    music.volume = 0.45;
+
+    if (music.paused) {
+        music.play().then(() => {
+            console.log("Music is playing!");
+        }).catch(error => {
+            console.error("Music error:", error.name, error.message);
+        });
+    }
+}
+
+// UNLOCK
 
 function unlock(event) {
     event.preventDefault();
@@ -338,17 +354,8 @@ function unlock(event) {
 
     if (enteredPassword === correctPassword) {
 
-        const music = document.getElementById("bgMusic");
-
-        music.volume = 0.45;
-
-        // Start music immediately during the button interaction
-        music.play().then(() => {
-            console.log("Music is playing!");
-        }).catch(error => {
-            console.error("Music playback error:", error);
-            alert("Music couldn't start: " + error.name);
-        });
+        // First attempt to start music
+        startMusic();
 
         document.getElementById("lockScreen").style.display = "none";
         document.getElementById("intro").style.display = "block";
@@ -391,11 +398,20 @@ const messages = {
     6: "I don't know what the future has planned for us, but I do hope that someday we get to meet, spend time together, laugh at the dumbest things, and make memories instead of just talking through a screen. Maybe someday, we won't have to say goodnight from different places. I'd really like that. ♥"
 };
 
+// INTRO BUTTON
+
 function start() {
+
+    // Second attempt to start music
+    startMusic();
+
     document.getElementById("intro").style.display = "none";
     document.getElementById("choices").style.display = "block";
+
     hearts();
 }
+
+// SHOW MESSAGES
 
 function showMessage(choice) {
 
@@ -416,12 +432,17 @@ function showMessage(choice) {
     hearts();
 }
 
+// SECRET MESSAGE
+
 function showSecret() {
     document.getElementById("choices").style.display = "none";
     document.getElementById("secret").style.display = "block";
+
     hearts();
     hearts();
 }
+
+// BACK BUTTON
 
 function back() {
     document.getElementById("message").style.display = "none";
@@ -429,18 +450,22 @@ function back() {
     document.getElementById("choices").style.display = "block";
 }
 
+// FLOATING HEARTS
+
 function hearts() {
     for (let i = 0; i < 12; i++) {
         setTimeout(() => {
             const heart = document.createElement("div");
+
             heart.className = "floating";
-            heart.innerHTML = ["♥", "♡", "✨", "💗"][Math.floor(Math.random()*4)];
+            heart.innerHTML = ["♥", "♡", "✨", "💗"][Math.floor(Math.random() * 4)];
             heart.style.left = Math.random() * 100 + "vw";
-            heart.style.animationDuration = (3 + Math.random()*3) + "s";
+            heart.style.animationDuration = (3 + Math.random() * 3) + "s";
 
             document.body.appendChild(heart);
 
             setTimeout(() => heart.remove(), 6000);
+
         }, i * 150);
     }
 }
@@ -449,4 +474,3 @@ function hearts() {
 
 </body>
 </html>
-

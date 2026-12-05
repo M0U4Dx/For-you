@@ -338,16 +338,20 @@ function unlock(event) {
 
     if (enteredPassword === correctPassword) {
 
-        document.getElementById("lockScreen").style.display = "none";
-        document.getElementById("intro").style.display = "block";
-
-        // START BACKGROUND MUSIC
         const music = document.getElementById("bgMusic");
+
         music.volume = 0.45;
 
-        music.play().catch(error => {
-            console.log("Music could not start:", error);
+        // Start music immediately during the button interaction
+        music.play().then(() => {
+            console.log("Music is playing!");
+        }).catch(error => {
+            console.error("Music playback error:", error);
+            alert("Music couldn't start: " + error.name);
         });
+
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("intro").style.display = "block";
 
         hearts();
 

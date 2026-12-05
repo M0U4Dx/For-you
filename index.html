@@ -215,8 +215,10 @@ button:hover {
 </head>
 
 <body>
-    <audio id="bgMusic" loop preload="auto">
-    <source src="music/Memories(MP3_320K).mp3" type="audio/mpeg">
+
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" loop preload="auto">
+    <source src="./music/Memories(MP3_320K).mp3" type="audio/mpeg">
 </audio>
 
 <div class="heart">♥</div>
@@ -263,6 +265,8 @@ button:hover {
         <button onclick="start()">I have something for you...</button>
     </div>
 
+    <!-- CHOICES -->
+
     <div id="choices">
         <h2 style="color:#ff9bd8; margin-bottom:15px;">
             Well, look who's here.
@@ -286,11 +290,15 @@ button:hover {
         </button>
     </div>
 
+    <!-- MESSAGES -->
+
     <div id="message">
         <h2 id="messageTitle"></h2>
         <p id="messageText"></p>
         <button onclick="back()">Go back</button>
     </div>
+
+    <!-- SECRET MESSAGE -->
 
     <div id="secret">
         <h2>HEY, MOMMY. 💗</h2>
@@ -320,6 +328,8 @@ button:hover {
 // PASSWORD
 const correctPassword = "20050130";
 
+// UNLOCK + START MUSIC
+
 function unlock(event) {
     event.preventDefault();
 
@@ -330,6 +340,14 @@ function unlock(event) {
 
         document.getElementById("lockScreen").style.display = "none";
         document.getElementById("intro").style.display = "block";
+
+        // START BACKGROUND MUSIC
+        const music = document.getElementById("bgMusic");
+        music.volume = 0.45;
+
+        music.play().catch(error => {
+            console.log("Music could not start:", error);
+        });
 
         hearts();
 
@@ -423,11 +441,8 @@ function hearts() {
     }
 }
 
-const music = document.getElementById("bgMusic");
-music.volume = 0.45;
-music.play().catch(error => console.log("Playback blocked:", error));
-
 </script>
 
 </body>
 </html>
+

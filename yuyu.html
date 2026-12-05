@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For YUYU ♥</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: radial-gradient(circle, #302052, #10091f 75%);
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+.heart {
+    position: fixed;
+    font-size: min(430px, 90vw);
+    color: #ff3c9d;
+    opacity: 0.22;
+    text-shadow: 0 0 50px #ff2b9d, 0 0 100px #b300ff;
+    animation: pulse 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 25px;
+    width: 100%;
+    max-width: 650px;
+}
+
+h1 {
+    font-size: clamp(65px, 15vw, 125px);
+    font-weight: 900;
+    letter-spacing: 15px;
+    color: #fff0fa;
+    text-shadow: 0 0 15px #ff8bd8,
+                 0 0 35px #ff4fc3,
+                 0 0 75px #bd38ff;
+    animation: appear 2s ease;
+}
+
+.subtitle {
+    color: #e6b9e8;
+    letter-spacing: 3px;
+    margin: 15px 0 35px;
+    font-size: 13px;
+}
+
+button {
+    border: 1px solid #ff83d0;
+    background: rgba(255, 60, 157, 0.12);
+    color: white;
+    padding: 14px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+    margin: 7px;
+    box-shadow: 0 0 15px #ff3c9d33;
+}
+
+button:hover {
+    background: #ff3c9d;
+    box-shadow: 0 0 25px #ff3c9d;
+    transform: translateY(-3px);
+}
+
+#intro, #choices, #message, #secret {
+    animation: appear 1s ease;
+}
+
+#choices, #message, #secret {
+    display: none;
+}
+
+#message, #secret {
+    margin-top: 25px;
+    color: #ffd6f0;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+#message h2, #secret h2 {
+    color: #ff9bd8;
+    margin-bottom: 12px;
+    text-shadow: 0 0 15px #ff3c9d;
+}
+
+#secret h2 {
+    font-size: 30px;
+}
+
+.small {
+    font-size: 12px;
+    color: #c99bcf;
+    margin-top: 30px;
+}
+
+#secretButton {
+    display: none;
+    border-color: #ffb5e6;
+    background: linear-gradient(135deg, #a52d87, #54258a);
+    animation: glow 2s infinite;
+}
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    font-size: 22px;
+    pointer-events: none;
+    animation: floatUp 5s linear forwards;
+    z-index: 5;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.18; }
+    50% { transform: scale(1.08); opacity: 0.3; }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes glow {
+    0%, 100% { box-shadow: 0 0 10px #ff3c9d; }
+    50% { box-shadow: 0 0 30px #ff3c9d; }
+}
+
+@media(max-width: 480px) {
+    h1 { letter-spacing: 8px; }
+    .subtitle { font-size: 11px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="heart">♥</div>
+
+<div class="container">
+
+    <div id="intro">
+        <h1>YUYU</h1>
+        <p class="subtitle">A LITTLE SOMETHING JUST FOR YOU ✨</p>
+        <button onclick="start()">I have something for you...</button>
+    </div>
+
+    <div id="choices">
+        <h2 style="color:#ff9bd8; margin-bottom:15px;">
+            Well, look who's here.
+        </h2>
+
+        <p style="color:#e6b9e8; margin-bottom:20px;">
+            Now, what are you curious about?
+        </p>
+
+        <button onclick="showMessage(1)">A little compliment</button>
+        <button onclick="showMessage(2)">A tiny surprise</button>
+        <button onclick="showMessage(3)">Something mysterious</button>
+        <button onclick="showMessage(4)">One last thing...</button>
+        <button onclick="showMessage(5)">A little warning 🦷</button>
+        <button onclick="showMessage(6)">Something to hope for...</button>
+
+        <br>
+
+        <button id="secretButton" onclick="showSecret()">
+            ✨ Wait... what's this?
+        </button>
+    </div>
+
+    <div id="message">
+        <h2 id="messageTitle"></h2>
+        <p id="messageText"></p>
+        <button onclick="back()">Go back</button>
+    </div>
+
+    <div id="secret">
+        <h2>HEY, MOMMY. 💗</h2>
+        <p>
+            Well, you actually found the secret.
+            <br><br>
+            I was going to write something sweet here...
+            <br>
+            But honestly, calling you mommy
+            is already enough to make you question
+            why you opened this. 😭
+            <br><br>
+            Anyway, don't let it get to your head.
+            <br>
+            ...Actually, never mind. You deserve the title. ♡
+        </p>
+        <br>
+        <button onclick="back()">Back to the choices</button>
+    </div>
+
+    <p class="small">made with a little bit of magic ♥</p>
+
+</div>
+
+<script>
+
+let visited = [];
+
+const titles = {
+    1: "A little reminder ♥",
+    2: "Surprise!",
+    3: "Between us...",
+    4: "The important part.",
+    5: "A little warning 🦷",
+    6: "Maybe someday... ♥"
+};
+
+const messages = {
+    1: "You have this funny way of making an ordinary moment feel a little less ordinary. Don't let anyone make you forget how special you are.",
+
+    2: "Congratulations! You've officially unlocked absolutely nothing useful... except a reminder that someone thought you deserved a little surprise today. ♡",
+
+    3: "I could've just sent you a normal message, but where's the fun in that? So here's a little something to make you smile. :D",
+
+    4: "Anyway, I hope this made you smile, even if just a little. Take care of yourself, YUYU. You deserve good things. ♥",
+
+    5: "I know you always wanna bite me whenever I start ragebaiting you, but hear me out... I'm innocent. (Most of the time.) 😭 Anyway, please keep your teeth away from me. I still need them to annoy you tomorrow. ♡",
+
+    6: "I don't know what the future has planned for us, but I do hope that someday we get to meet, spend time together, laugh at the dumbest things, and make memories instead of just talking through a screen. Maybe someday, we won't have to say goodnight from different places. I'd really like that. ♥"
+};
+
+function start() {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("choices").style.display = "block";
+    hearts();
+}
+
+function showMessage(choice) {
+
+    if (!visited.includes(choice)) {
+        visited.push(choice);
+    }
+
+    document.getElementById("choices").style.display = "none";
+    document.getElementById("message").style.display = "block";
+
+    document.getElementById("messageTitle").innerText = titles[choice];
+    document.getElementById("messageText").innerText = messages[choice];
+
+    if (visited.length === 6) {
+        document.getElementById("secretButton").style.display = "inline-block";
+    }
+
+    hearts();
+}
+
+function showSecret() {
+    document.getElementById("choices").style.display = "none";
+    document.getElementById("secret").style.display = "block";
+    hearts();
+    hearts();
+}
+
+function back() {
+    document.getElementById("message").style.display = "none";
+    document.getElementById("secret").style.display = "none";
+    document.getElementById("choices").style.display = "block";
+}
+
+function hearts() {
+    for (let i = 0; i < 12; i++) {
+        setTimeout(() => {
+            const heart = document.createElement("div");
+            heart.className = "floating";
+            heart.innerHTML = ["♥", "♡", "✨", "💗"][Math.floor(Math.random()*4)];
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (3 + Math.random()*3) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 6000);
+        }, i * 150);
+    }
+}
+
+</script>
+
+</body>
+</html>
+
+

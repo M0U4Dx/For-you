@@ -138,22 +138,22 @@ button:hover {
     display: none;
 }
 
-#intro, #choices, #message, #secret {
+#intro, #choices, #message, #secret, #finalSecret {
     animation: appear 1s ease;
 }
 
-#intro, #choices, #message, #secret {
+#intro, #choices, #message, #secret, #finalSecret {
     display: none;
 }
 
-#message, #secret {
+#message, #secret, #finalSecret {
     margin-top: 25px;
     color: #ffd6f0;
     font-size: 18px;
     line-height: 1.7;
 }
 
-#message h2, #secret h2 {
+#message h2, #secret h2, #finalSecret h2 {
     color: #ff9bd8;
     margin-bottom: 12px;
     text-shadow: 0 0 15px #ff3c9d;
@@ -161,6 +161,15 @@ button:hover {
 
 #secret h2 {
     font-size: 30px;
+}
+
+#finalSecret h2 {
+    font-size: clamp(30px, 7vw, 48px);
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px #ff8bd8,
+                 0 0 35px #ff3c9d,
+                 0 0 65px #bd38ff;
+    animation: glow 2s infinite;
 }
 
 .small {
@@ -171,6 +180,12 @@ button:hover {
 
 #secretButton {
     display: none;
+    border-color: #ffb5e6;
+    background: linear-gradient(135deg, #a52d87, #54258a);
+    animation: glow 2s infinite;
+}
+
+#finalSecretButton {
     border-color: #ffb5e6;
     background: linear-gradient(135deg, #a52d87, #54258a);
     animation: glow 2s infinite;
@@ -298,7 +313,7 @@ button:hover {
         <button onclick="back()">Go back</button>
     </div>
 
-    <!-- SECRET MESSAGE -->
+    <!-- FIRST SECRET MESSAGE -->
 
     <div id="secret">
         <h2>HEY, MOMMY. 💗</h2>
@@ -316,7 +331,34 @@ button:hover {
             ...Actually, never mind. You deserve the title. ♡
         </p>
         <br>
+
+        <button id="finalSecretButton" onclick="showFinalSecret()">
+            One last secret... 💗
+        </button>
+
+        <br>
+
         <button onclick="back()">Back to the choices</button>
+    </div>
+
+    <!-- FINAL SECRET MESSAGE -->
+
+    <div id="finalSecret">
+        <h2>I FUCKING LOVE YOU. ❤️</h2>
+
+        <p>
+            And that's the one thing I wanted you to know.
+            <br><br>
+            No jokes, no ragebaiting, no silly surprises.
+            <br>
+            Just something I wanted to say.
+            <br><br>
+            I hope this makes you smile. ♡
+        </p>
+
+        <br>
+
+        <button onclick="backToChoices()">Back to the choices</button>
     </div>
 
     <p class="small">made with a little bit of magic ♥</p>
@@ -328,24 +370,40 @@ button:hover {
 // PASSWORD
 const correctPassword = "20050130";
 
-// BACKGROUND MUSIC
-
+// MUSIC
 const music = document.getElementById("bgMusic");
 
 function startMusic() {
     music.volume = 0.45;
 
     if (music.paused) {
-        music.play().then(() => {
-            console.log("Music is playing!");
-        }).catch(error => {
+        music.play().catch(error => {
             console.error("Music error:", error.name, error.message);
         });
     }
 }
 
-// UNLOCK
+// SWITCH TO SECOND SONG
+function changeMusic() {
 
+    music.pause();
+
+    music.src = "./music/in%20the%20pool(MP3_320K).mp3";
+    music.load();
+
+    // Wait until the second song can seek
+    music.addEventListener("loadedmetadata", function seekToStart() {
+
+        music.currentTime = 124;
+
+        music.play().catch(error => {
+            console.error("Second song error:", error.name, error.message);
+        });
+
+    }, { once: true });
+}
+
+// UNLOCK
 function unlock(event) {
     event.preventDefault();
 
@@ -354,7 +412,6 @@ function unlock(event) {
 
     if (enteredPassword === correctPassword) {
 
-        // First attempt to start music
         startMusic();
 
         document.getElementById("lockScreen").style.display = "none";
@@ -371,7 +428,7 @@ function unlock(event) {
     }
 }
 
-// ORIGINAL JAVASCRIPT
+// ORIGINAL MESSAGES
 
 let visited = [];
 
@@ -399,10 +456,7 @@ const messages = {
 };
 
 // INTRO BUTTON
-
 function start() {
-
-    // Second attempt to start music
     startMusic();
 
     document.getElementById("intro").style.display = "none";
@@ -412,7 +466,6 @@ function start() {
 }
 
 // SHOW MESSAGES
-
 function showMessage(choice) {
 
     if (!visited.includes(choice)) {
@@ -432,8 +485,7 @@ function showMessage(choice) {
     hearts();
 }
 
-// SECRET MESSAGE
-
+// FIRST SECRET
 function showSecret() {
     document.getElementById("choices").style.display = "none";
     document.getElementById("secret").style.display = "block";
@@ -442,16 +494,34 @@ function showSecret() {
     hearts();
 }
 
-// BACK BUTTON
+// FINAL SECRET + CHANGE SONG
+function showFinalSecret() {
 
+    document.getElementById("secret").style.display = "none";
+    document.getElementById("finalSecret").style.display = "block";
+
+    // Change song at the moment the final message is revealed
+    changeMusic();
+
+    hearts();
+    hearts();
+    hearts();
+}
+
+// BACK TO CHOICES
 function back() {
     document.getElementById("message").style.display = "none";
     document.getElementById("secret").style.display = "none";
+    document.getElementById("finalSecret").style.display = "none";
+
     document.getElementById("choices").style.display = "block";
 }
 
-// FLOATING HEARTS
+function backToChoices() {
+    back();
+}
 
+// FLOATING HEARTS
 function hearts() {
     for (let i = 0; i < 12; i++) {
         setTimeout(() => {

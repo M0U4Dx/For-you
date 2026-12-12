@@ -1,703 +1,254 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For YUYU ♥</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Ayah ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow-x: hidden;
-    overflow-y: auto;
-    background: radial-gradient(circle, #302052, #10091f 75%);
-    font-family: Arial, sans-serif;
-    color: white;
-}
-
-.heart {
-    position: fixed;
-    font-size: min(430px, 90vw);
-    color: #ff3c9d;
-    opacity: 0.22;
-    text-shadow: 0 0 50px #ff2b9d, 0 0 100px #b300ff;
-    animation: pulse 3s ease-in-out infinite;
-    pointer-events: none;
-}
-
-.container {
-    position: relative;
-    z-index: 2;
-    text-align: center;
-    padding: 25px;
-    width: 100%;
-    max-width: 650px;
-    margin: auto;
-}
-
-h1 {
-    font-size: clamp(65px, 15vw, 125px);
-    font-weight: 900;
-    letter-spacing: 15px;
-    color: #fff0fa;
-    text-shadow:
-        0 0 15px #ff8bd8,
-        0 0 35px #ff4fc3,
-        0 0 75px #bd38ff;
-    animation: appear 2s ease;
-}
-
-.subtitle {
-    color: #e6b9e8;
-    letter-spacing: 3px;
-    margin: 15px 0 35px;
-    font-size: 13px;
-}
-
-button {
-    border: 1px solid #ff83d0;
-    background: rgba(255, 60, 157, 0.12);
-    color: white;
-    padding: 14px 25px;
-    border-radius: 30px;
-    cursor: pointer;
-    font-size: 14px;
-    transition: 0.3s;
-    margin: 7px;
-    box-shadow: 0 0 15px #ff3c9d33;
-}
-
-button:hover {
-    background: #ff3c9d;
-    box-shadow: 0 0 25px #ff3c9d;
-    transform: translateY(-3px);
-}
-
-/* PASSWORD SCREEN */
-
-#lockScreen {
-    animation: appear 1s ease;
-}
-
-.lockIcon {
-    font-size: 55px;
-    margin-bottom: 20px;
-    animation: pulse 2s infinite;
-}
-
-#lockScreen h2,
-#finalLock h2 {
-    color: #ff9bd8;
-    font-size: 30px;
-    margin-bottom: 12px;
-    text-shadow: 0 0 15px #ff3c9d;
-}
-
-.lockText {
-    color: #e6b9e8;
-    margin-bottom: 25px;
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-#passwordInput,
-#finalPassword {
-    display: block;
-    width: 100%;
-    max-width: 260px;
-    margin: 0 auto 12px;
-    padding: 14px;
-    border-radius: 25px;
-    border: 1px solid #ff83d0;
-    background: rgba(255,255,255,0.08);
-    color: white;
-    text-align: center;
-    font-size: 18px;
-    letter-spacing: 3px;
-    outline: none;
-}
-
-#passwordInput::placeholder,
-#finalPassword::placeholder {
-    color: #c99bcf;
-    letter-spacing: 2px;
-}
-
-#passwordInput:focus,
-#finalPassword:focus {
-    box-shadow: 0 0 20px #ff3c9d88;
-}
-
-#errorMessage,
-#finalError {
-    color: #ff83b5;
-    font-size: 13px;
-    margin-top: 12px;
-    display: none;
-}
-
-/* SCREENS */
-
-#intro,
-#choices,
-#message,
-#secret,
-#finalLock,
-#finalSecret {
-    display: none;
-    animation: appear 1s ease;
-}
-
-#message,
-#secret {
-    margin-top: 25px;
-    color: #ffd6f0;
-    font-size: 18px;
-    line-height: 1.7;
-}
-
-#message h2,
-#secret h2 {
-    color: #ff9bd8;
-    margin-bottom: 12px;
-    text-shadow: 0 0 15px #ff3c9d;
-}
-
-#secret h2 {
-    font-size: 30px;
-}
-
-/* SECOND PASSWORD SCREEN */
-
-#finalLock {
-    margin-top: 25px;
-}
-
-#finalLock p {
-    color: #ffd6f0;
-    line-height: 1.7;
-    margin-bottom: 20px;
-}
-
-#finalLock .lockIcon {
-    font-size: 45px;
-}
-
-/* SECRET BUTTON */
-
-#secretButton,
-#finalSecretButton {
-    border-color: #ffb5e6;
-    background: linear-gradient(135deg, #a52d87, #54258a);
-    animation: glow 2s infinite;
-}
-
-#secretButton {
-    display: none;
-}
-
-/* FINAL MESSAGE */
-
-#finalSecret {
-    margin-top: 25px;
-    text-align: center;
-    animation: appear 1.5s ease;
-}
-
-#finalSecret h2 {
-    color: #fff0fa;
-    font-size: clamp(30px, 8vw, 55px);
-    letter-spacing: 2px;
-    line-height: 1.3;
-    margin-bottom: 22px;
-    text-shadow:
-        0 0 12px #ff8bd8,
-        0 0 30px #ff3c9d,
-        0 0 65px #bd38ff;
-    animation: glow 2s infinite;
-}
-
-#finalSecret p {
-    color: #ffd6f0;
-    font-size: 16px;
-    letter-spacing: 1px;
-    line-height: 1.8;
-    margin-bottom: 25px;
-}
-
-#finalSecret button {
-    border-radius: 50%;
-    width: 48px;
-    height: 48px;
-    padding: 0;
-    font-size: 20px;
-}
-
-.small {
-    font-size: 12px;
-    color: #c99bcf;
-    margin-top: 30px;
-}
-
-/* FLOATING HEARTS */
-
-.floating {
-    position: fixed;
-    bottom: -30px;
-    font-size: 22px;
-    pointer-events: none;
-    animation: floatUp 5s linear forwards;
-    z-index: 5;
-}
-
-/* ANIMATIONS */
-
-@keyframes pulse {
-    0%, 100% {
-        transform: scale(1);
-        opacity: 0.18;
-    }
-    50% {
-        transform: scale(1.08);
-        opacity: 0.3;
-    }
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes floatUp {
-    to {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
-}
-
-@keyframes glow {
-    0%, 100% {
-        box-shadow: 0 0 10px #ff3c9d;
-    }
-    50% {
-        box-shadow: 0 0 30px #ff3c9d;
-    }
-}
-
-@media(max-width: 480px) {
-    h1 {
-        letter-spacing: 8px;
-    }
-
-    .subtitle {
-        font-size: 11px;
-    }
-}
+:root{--ink:#f5eefc;--soft:#cdbbea;--pink:#ff9ecb;--lav:#b79cff;--glow:0 0 18px rgba(255,158,203,.65);}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;font-size:1.2rem;line-height:1.7;
+background:linear-gradient(180deg,#0b0b2b 0%,#1d1250 35%,#3a1b6b 70%,#5b2a7e 100%) fixed;overflow-x:hidden}
+canvas#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.moon{position:fixed;top:5vh;right:7vw;width:clamp(70px,12vw,130px);aspect-ratio:1;border-radius:50%;z-index:0;
+background:radial-gradient(circle at 35% 35%,#fffbe8,#f2e3b8 60%,#d9c68f);box-shadow:0 0 60px 20px rgba(255,240,200,.3),0 0 140px 50px rgba(183,156,255,.25);animation:bob 7s ease-in-out infinite}
+.moon::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 65% 40%,transparent 55%,rgba(0,0,40,.18) 56%)}
+@keyframes bob{50%{transform:translateY(-10px)}}
+section{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12vh 7vw}
+h1,h2{font-family:'Dancing Script',cursive;font-weight:600;color:#fff;text-shadow:var(--glow)}
+h1{font-size:clamp(2.6rem,9vw,5rem);line-height:1.15}
+h2{font-size:clamp(2rem,6vw,3.2rem);margin-bottom:1.2rem}
+p.sub{color:var(--soft);font-style:italic;max-width:34rem;margin:1rem auto 2rem}
+.btn{cursor:pointer;border:none;font:inherit;font-size:1.25rem;color:#fff;padding:.9rem 2.2rem;border-radius:999px;
+background:linear-gradient(135deg,#ff82b8,#9b7bff);box-shadow:0 0 25px rgba(255,130,184,.55);transition:transform .25s,box-shadow .25s;animation:pulse 2.8s ease-in-out infinite}
+.btn:hover{transform:scale(1.07);box-shadow:0 0 40px rgba(255,130,184,.9)}
+.btn:active{transform:scale(.97)}
+@keyframes pulse{50%{box-shadow:0 0 45px rgba(183,156,255,.9)}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 1.2s ease,transform 1.2s ease}
+.reveal.show{opacity:1;transform:none}
+#main{display:none}
+#intro.hide{opacity:0;transition:opacity 1.2s;pointer-events:none}
+.card{background:rgba(255,255,255,.07);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.15);border-radius:26px;padding:2rem 1.6rem;max-width:40rem;width:100%;box-shadow:0 10px 50px rgba(20,0,60,.45)}
+#letter{display:none;margin-top:2rem;text-align:left}
+#letter p{opacity:0;transform:translateY(12px);transition:all 1s;margin-bottom:1rem}
+#letter p.in{opacity:1;transform:none}
+.sig{font-family:'Dancing Script',cursive;font-size:1.8rem;text-align:right;color:var(--pink)}
+.sky-field{position:relative;width:100%;max-width:40rem;height:300px;margin:1rem auto}
+.star{position:absolute;cursor:pointer;font-size:1.7rem;background:none;border:none;color:#ffe9a8;text-shadow:0 0 14px #ffe9a8;animation:tw 2.4s ease-in-out infinite;transition:transform .3s}
+.star:hover{transform:scale(1.5) rotate(20deg)}
+.star.found{color:var(--pink);text-shadow:0 0 18px var(--pink);animation:none}
+@keyframes tw{50%{opacity:.35;transform:scale(.8)}}
+.counter{color:var(--soft);font-style:italic}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;max-width:54rem;width:100%;margin-top:1.5rem}
+.pillars .card{text-align:center;font-size:1.15rem}
+.dua-ar{font-family:'Amiri','Traditional Arabic',serif;direction:rtl;font-size:clamp(1.7rem,5.5vw,2.5rem);line-height:2.1;color:#fff;text-shadow:0 0 14px rgba(183,156,255,.8);margin-bottom:.8rem}
+.dua-en{color:var(--soft);font-style:italic}
+.dua-tag{color:var(--pink);letter-spacing:.2em;text-transform:uppercase;font-size:.85rem;margin-bottom:.6rem}
+#duaBox{transition:opacity .5s,transform .5s}
+#duaBox.swap{opacity:0;transform:scale(.96)}
+.dots{display:flex;gap:.6rem;justify-content:center;margin-top:1.4rem}
+.dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25);cursor:pointer;transition:.3s}
+.dots i.on{background:var(--pink);box-shadow:var(--glow);transform:scale(1.3)}
+.navs{display:flex;gap:1rem;justify-content:center;margin-top:1.2rem}
+.navs button{cursor:pointer;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:.4rem 1.3rem;font:inherit;transition:.25s}
+.navs button:hover{background:rgba(255,158,203,.3)}
+.final{font-size:clamp(1.4rem,4.2vw,2rem);max-width:40rem;line-height:1.8;color:#fff;text-shadow:0 0 20px rgba(255,158,203,.5)}
+.final b{color:var(--pink)}
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:6vw;background:rgba(10,5,35,.78);backdrop-filter:blur(6px)}
+.modal.open{display:flex;animation:fi .5s}
+@keyframes fi{from{opacity:0}}
+.modal .card{text-align:center;max-width:30rem}
+.toast{position:fixed;left:50%;bottom:8vh;transform:translate(-50%,30px);z-index:40;max-width:min(30rem,88vw);text-align:center;padding:1rem 1.5rem;border-radius:20px;
+background:rgba(40,20,90,.92);border:1px solid var(--pink);box-shadow:var(--glow);opacity:0;pointer-events:none;transition:.5s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.fl{position:fixed;z-index:30;pointer-events:none;animation:up var(--d) ease-out forwards}
+@keyframes up{to{transform:translate(var(--x),-110vh) rotate(var(--r));opacity:0}}
+.sp{position:fixed;z-index:70;pointer-events:none;width:6px;height:6px;border-radius:50%;background:#ffd6ec;box-shadow:0 0 8px var(--pink);animation:sp .8s forwards}
+@keyframes sp{to{transform:translateY(25px) scale(0);opacity:0}}
+.scroll-hint{margin-top:2.5rem;color:var(--soft);animation:bob 2.5s infinite;font-size:1.6rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
 </style>
 </head>
-
 <body>
+<canvas id="sky"></canvas>
+<div class="moon"></div>
+<div class="toast" id="toast"></div>
 
-<!-- BACKGROUND MUSIC -->
-<audio id="bgMusic" loop preload="auto">
-    <source src="./music/Memories(MP3_320K).mp3" type="audio/mpeg">
-</audio>
+<section id="intro">
+  <h1>Good morning, Yuyu ☀️</h1>
+  <p class="sub">I hope you slept well.<br>I made a little universe for you while you were dreaming.</p>
+  <button class="btn" id="enter">Open your surprise ✨</button>
+</section>
 
-<div class="heart">♥</div>
+<main id="main">
 
-<div class="container">
+<section id="s1">
+  <div class="reveal">
+    <h2>A letter, just for you</h2>
+    <p class="sub">Take your time, Ayah. There's no rush here.</p>
+    <button class="btn" id="openLetter">Open the letter 💌</button>
+  </div>
+  <div class="card" id="letter">
+    <p>My Ayah,</p>
+    <p>I'm writing this because some things are easier to say when you can read them slowly, at your own pace, without having to put on a brave face for anyone.</p>
+    <p>I care about you more than I know how to explain. Whatever hurts you matters to me, and watching you struggle hurts me too, because I love you so much. I wish I could take some of the weight and carry it for you.</p>
+    <p>You don't have to be strong all the time. You're allowed to have heavy days. You don't have to smile through them or pretend you're fine. With me, you never have to pretend.</p>
+    <p>And your past? It doesn't get to write your story. There are things we can't change, and I don't want you to keep paying for them with your peace. Put them down gently when you can. What's ahead of you is bigger and kinder than what's behind you.</p>
+    <p>I want to be your safe place: someone who listens, who understands, who stays. You are not alone, not today and not on the hard days that might come.</p>
+    <p>Come find me whenever you need to, Yuyu. For a hug, a laugh, or just silence.</p>
+    <p class="sig">Always yours,<br>Mouad ♡</p>
+  </div>
+</section>
 
-    <!-- FIRST PASSWORD -->
+<section id="s2">
+  <div class="reveal">
+    <h2>Little secrets in the stars</h2>
+    <p class="sub">I hid seven messages in the sky. Can you find them all, Yuyu?</p>
+    <div class="sky-field" id="field"></div>
+    <p class="counter" id="counter">0 / 7 found</p>
+  </div>
+</section>
 
-    <div id="lockScreen">
-        <div class="lockIcon">🔐</div>
-
-        <h2>A little surprise awaits...</h2>
-
-        <p class="lockText">
-            Well, well, well...
-            <br>
-            Someone's trying to get in. 👀
-            <br><br>
-            Let's see if you know the secret.
-        </p>
-
-        <form onsubmit="unlock(event)">
-            <input
-                type="password"
-                id="passwordInput"
-                placeholder="Enter password"
-                autocomplete="off"
-                required
-            >
-
-            <button type="submit">Unlock ♡</button>
-        </form>
-
-        <p id="errorMessage">
-            Nope! That's not it. Try again. 😭
-        </p>
+<section id="s3">
+  <div class="reveal">
+    <h2>Why I believe in you</h2>
+    <div class="pillars">
+      <div class="card">You keep going even when you're tired. People don't always see how brave that is. I do.</div>
+      <div class="card">Your heart is soft and kind, and that is a strength, never a weakness.</div>
+      <div class="card">You're allowed to grow at your own speed. I'm proud of every small step you take.</div>
     </div>
+  </div>
+</section>
 
-    <!-- INTRO -->
-
-    <div id="intro">
-        <h1>YUYU</h1>
-        <p class="subtitle">A LITTLE SOMETHING JUST FOR YOU ✨</p>
-        <button onclick="start()">I have something for you...</button>
+<section id="s4">
+  <div class="reveal" style="width:100%;display:flex;flex-direction:column;align-items:center">
+    <h2>Duas for you 🤍</h2>
+    <p class="sub">This is what I ask Allah for you, Yuyu. Swipe through and take each one in.</p>
+    <div class="card" id="duaBox">
+      <div class="dua-tag" id="duaTag"></div>
+      <div class="dua-ar" id="duaAr"></div>
+      <div class="dua-en" id="duaEn"></div>
     </div>
+    <div class="navs"><button id="prev">← Prev</button><button id="next">Next →</button></div>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
 
-    <!-- CHOICES -->
+<section id="s5">
+  <div class="reveal">
+    <h2>One more thing…</h2>
+    <p class="sub">A tiny surprise, just for you.</p>
+    <button class="btn" id="mommy">Tap here, Mommy 🌷</button>
+  </div>
+</section>
 
-    <div id="choices">
-        <h2 style="color:#ff9bd8; margin-bottom:15px;">
-            Well, look who's here.
-        </h2>
+<section id="s6">
+  <div class="reveal">
+    <p class="final">You don't have to have everything figured out right now, <b>Yuyu</b>.<br>I believe in you, I'm proud of you, and I'll keep reminding you how wonderful you are until you can see it yourself.<br>Your past doesn't take away the beautiful future you deserve.<br><br><b>I love you, Ayah.</b> ♡</p>
+    <button class="btn" id="hearts" style="margin-top:2.5rem">Send you a hug 🤗</button>
+  </div>
+</section>
+</main>
 
-        <p style="color:#e6b9e8; margin-bottom:20px;">
-            Now, what are you curious about?
-        </p>
-
-        <button onclick="showMessage(1)">A little compliment</button>
-        <button onclick="showMessage(2)">A tiny surprise</button>
-        <button onclick="showMessage(3)">Something mysterious</button>
-        <button onclick="showMessage(4)">One last thing...</button>
-        <button onclick="showMessage(5)">A little warning 🦷</button>
-        <button onclick="showMessage(6)">Something to hope for...</button>
-
-        <br>
-
-        <button id="secretButton" onclick="showSecret()">
-            ✨ Wait... what's this?
-        </button>
-    </div>
-
-    <!-- ORIGINAL MESSAGES -->
-
-    <div id="message">
-        <h2 id="messageTitle"></h2>
-        <p id="messageText"></p>
-        <button onclick="back()">Go back</button>
-    </div>
-
-    <!-- FIRST SECRET -->
-
-    <div id="secret">
-        <h2>HEY, MOMMY. 💗</h2>
-
-        <p>
-            Well, you actually found the secret.
-            <br><br>
-            I was going to write something sweet here...
-            <br>
-            But honestly, calling you mommy
-            is already enough to make you question
-            why you opened this. 😭
-            <br><br>
-            Anyway, don't let it get to your head.
-            <br>
-            ...Actually, never mind. You deserve the title. ♡
-        </p>
-
-        <br>
-
-        <button id="finalSecretButton" onclick="showFinalSecret()">
-            One last secret... 💗
-        </button>
-
-        <br>
-
-        <button onclick="back()">Back to the choices</button>
-    </div>
-
-    <!-- SECOND PASSWORD -->
-
-    <div id="finalLock">
-
-        <div class="lockIcon">🔒</div>
-
-        <h2>One more thing...</h2>
-
-        <p>
-            There's one last secret waiting for you.
-            <br>
-            But you'll have to prove it's really you. ♡
-        </p>
-
-        <form onsubmit="unlockFinal(event)">
-            <input
-                type="password"
-                id="finalPassword"
-                placeholder="One last password..."
-                autocomplete="off"
-                required
-            >
-
-            <button type="submit">Unlock the secret ♡</button>
-        </form>
-
-        <p id="finalError">
-            Hmm... that's not quite right. 😭
-        </p>
-
-        <button onclick="back()">Go back</button>
-    </div>
-
-    <!-- FINAL MESSAGE -->
-
-    <div id="finalSecret">
-
-        <h2>I FUCKING LOVE YOU. ❤️</h2>
-
-        <p>
-            And that's the only thing I wanted you to know.
-        </p>
-
-        <button onclick="backToChoices()">♡</button>
-
-    </div>
-
-    <p class="small">made with a little bit of magic ♥</p>
-
+<div class="modal" id="modal">
+  <div class="card">
+    <h2>Hi Mommy 🥹</h2>
+    <p style="margin-bottom:1rem">Yes, you. My Mommy. My Yuyu. My Ayah, with all your names and every version of you.</p>
+    <p style="margin-bottom:1.4rem">You're my favorite person to talk to, my favorite smile, my favorite home. Drink some water, eat something yummy, and remember that I'm always on your side. I love you so much. 💜</p>
+    <button class="btn" id="close">Okay, I'm smiling 🥰</button>
+  </div>
 </div>
 
 <script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-// PASSWORDS
+/* ---------- Sky canvas ---------- */
+const cv=$('#sky'),cx=cv.getContext('2d');let W,H,stars=[],parts=[],shoot=null;
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;
+ stars=Array.from({length:Math.min(180,Math.floor(W*H/6000))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,p:Math.random()*6.3,s:Math.random()*.02+.005}));
+ parts=Array.from({length:30},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+1,vy:-(Math.random()*.3+.1),vx:(Math.random()-.5)*.2,c:Math.random()>.5?'255,158,203':'183,156,255'}));}
+addEventListener('resize',size);size();
+function draw(){
+ cx.clearRect(0,0,W,H);
+ stars.forEach(s=>{s.p+=s.s;cx.globalAlpha=.4+.6*Math.abs(Math.sin(s.p));cx.fillStyle='#fff';cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.3);cx.fill();});
+ parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}
+  cx.globalAlpha=.5;cx.fillStyle='rgba('+p.c+',.8)';cx.shadowColor='rgba('+p.c+',1)';cx.shadowBlur=10;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fill();cx.shadowBlur=0;});
+ if(!shoot&&Math.random()<.003)shoot={x:Math.random()*W*.8,y:Math.random()*H*.4,l:0};
+ if(shoot){shoot.x+=9;shoot.y+=4;shoot.l++;cx.globalAlpha=1-shoot.l/40;cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();cx.moveTo(shoot.x,shoot.y);cx.lineTo(shoot.x-60,shoot.y-27);cx.stroke();if(shoot.l>40)shoot=null;}
+ cx.globalAlpha=1;requestAnimationFrame(draw);}
+if(!reduce)draw();else{stars.forEach(s=>{cx.fillStyle='#fff';cx.fillRect(s.x,s.y,s.r,s.r)})}
 
-const correctPassword = "20050130";
-const finalPassword = "onlyyou";
+/* ---------- Helpers ---------- */
+const emojis=['💜','🌸','🦋','✨','💖','🌷','⭐'];
+function burst(n=24){for(let i=0;i<n;i++){const e=document.createElement('div');e.className='fl';e.textContent=emojis[i%emojis.length];
+ e.style.left=Math.random()*100+'vw';e.style.top=(60+Math.random()*40)+'vh';e.style.fontSize=(1+Math.random()*1.6)+'rem';
+ e.style.setProperty('--x',(Math.random()*160-80)+'px');e.style.setProperty('--r',(Math.random()*80-40)+'deg');e.style.setProperty('--d',(4+Math.random()*4)+'s');
+ document.body.appendChild(e);setTimeout(()=>e.remove(),8500);}}
+let tt;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),4200);}
+addEventListener('pointermove',e=>{if(reduce||Math.random()>.25)return;const s=document.createElement('div');s.className='sp';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),800);});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.25});
 
-// MUSIC
-
-const music = document.getElementById("bgMusic");
-
-function startMusic() {
-    music.volume = 0.45;
-
-    if (music.paused) {
-        music.play().catch(error => {
-            console.error("Music error:", error);
-        });
-    }
-}
-
-// CHANGE TO SECOND SONG AT 2:04
-
-function changeMusic() {
-
-    music.pause();
-
-    music.src = "./music/in%20the%20pool(MP3_320K).mp3";
-    music.load();
-
-    music.addEventListener("loadedmetadata", function seekToStart() {
-
-        music.currentTime = 124;
-
-        music.play().catch(error => {
-            console.error("Second song error:", error);
-        });
-
-    }, { once: true });
-}
-
-// FIRST PASSWORD
-
-function unlock(event) {
-    event.preventDefault();
-
-    const enteredPassword =
-        document.getElementById("passwordInput").value;
-
-    if (enteredPassword === correctPassword) {
-
-        startMusic();
-
-        document.getElementById("lockScreen").style.display = "none";
-        document.getElementById("intro").style.display = "block";
-
-        hearts();
-
-    } else {
-
-        document.getElementById("errorMessage").style.display = "block";
-
-        document.getElementById("passwordInput").value = "";
-        document.getElementById("passwordInput").focus();
-    }
-}
-
-// ORIGINAL MESSAGES
-
-let visited = [];
-
-const titles = {
-    1: "A little reminder ♥",
-    2: "Surprise!",
-    3: "Between us...",
-    4: "The important part.",
-    5: "A little warning 🦷",
-    6: "Maybe someday... ♥"
+/* ---------- Intro ---------- */
+$('#enter').onclick=()=>{
+ $('#intro').classList.add('hide');
+ setTimeout(()=>{$('#intro').style.display='none';$('#main').style.display='block';
+  $$('.reveal').forEach(r=>io.observe(r));scrollTo(0,0);burst(14);},1000);
 };
 
-const messages = {
-    1: "You have this funny way of making an ordinary moment feel a little less ordinary. Don't let anyone make you forget how special you are.",
-
-    2: "Congratulations! You've officially unlocked absolutely nothing useful... except a reminder that someone thought you deserved a little surprise today. ♡",
-
-    3: "I could've just sent you a normal message, but where's the fun in that? So here's a little something to make you smile. :D",
-
-    4: "Anyway, I hope this made you smile, even if just a little. Take care of yourself, YUYU. You deserve good things. ♥",
-
-    5: "I know you always wanna bite me whenever I start ragebaiting you, but hear me out... I'm innocent. (Most of the time.) 😭 Anyway, please keep your teeth away from me. I still need them to annoy you tomorrow. ♡",
-
-    6: "I don't know what the future has planned for us, but I do hope that someday we get to meet, spend time together, laugh at the dumbest things, and make memories instead of just talking through a screen. Maybe someday, we won't have to say goodnight from different places. I'd really like that. ♥"
+/* ---------- Letter ---------- */
+$('#openLetter').onclick=function(){
+ this.style.display='none';const L=$('#letter');L.style.display='block';
+ $$('#letter p').forEach((p,i)=>setTimeout(()=>p.classList.add('in'),700*i+100));
+ burst(10);
 };
 
-// INTRO
+/* ---------- Hidden star messages ---------- */
+const msgs=[
+ "You are allowed to rest. Resting isn't giving up. 🌙",
+ "Your smile is my favorite thing in the whole world, Yuyu. 💜",
+ "I'm proud of you, even for the things nobody sees. 🌟",
+ "Some days you just need to breathe. I'm right here. 🤍",
+ "You don't have to explain your feelings for them to be valid. 🌷",
+ "Mommy, you deserve soft mornings and gentle things. 🦋",
+ "The best chapters of your story haven't been written yet. ✨"];
+const pos=[[10,20],[78,12],[45,45],[20,75],[85,62],[60,85],[35,10]];
+const field=$('#field');let found=0;
+msgs.forEach((m,i)=>{const b=document.createElement('button');b.className='star';b.textContent='★';b.setAttribute('aria-label','Hidden message');
+ b.style.left=pos[i][0]+'%';b.style.top=pos[i][1]+'%';b.style.animationDelay=(i*.35)+'s';
+ b.onclick=()=>{if(!b.classList.contains('found')){b.classList.add('found');found++;$('#counter').textContent=found+' / 7 found';}
+  toast(m);burst(6);
+  if(found===7){setTimeout(()=>toast("You found them all, Yuyu! Just like you'll find your way, one step at a time. I love you. 💖"),4500);}};
+ field.appendChild(b);});
 
-function start() {
-    startMusic();
+/* ---------- Duas ---------- */
+const duas=[
+ {t:'For your peace of mind',a:'اللَّهُمَّ ارْزُقْ آيَةَ طُمَأْنِينَةَ الْقَلْبِ وَرَاحَةَ الْبَالِ، وَأَنْزِلْ عَلَيْهَا سَكِينَتَكَ',e:'O Allah, grant my Ayah a heart at ease and a peaceful mind, and send Your stillness down upon her.'},
+ {t:'For your joy',a:'اللَّهُمَّ أَسْعِدْهَا وَافْرِحْ قَلْبَهَا، وَأَبْدِلْ حُزْنَهَا فَرَحًا وَضِيقَهَا سَعَةً',e:'O Allah, make her happy and gladden her heart. Turn her sadness into joy and her tightness into ease.'},
+ {t:'For your calm heart',a:'اللَّهُمَّ اشْرَحْ صَدْرَهَا، وَيَسِّرْ لَهَا أَمْرَهَا، وَأَذْهِبْ عَنْهَا الْهَمَّ وَالْحَزَنَ',e:'O Allah, open her heart, make her path easy, and take every worry and sorrow away from her.'},
+ {t:'For your strength',a:'اللَّهُمَّ قَوِّهَا وَثَبِّتْهَا، وَاجْبُرْ خَاطِرَهَا، وَلَا تَكِلْهَا إِلَى نَفْسِهَا طَرْفَةَ عَيْنٍ',e:'O Allah, strengthen her and keep her steady, mend her heart, and never leave her to herself, not even for the blink of an eye.'},
+ {t:'For your protection',a:'اللَّهُمَّ احْفَظْهَا مِنْ بَيْنِ يَدَيْهَا وَمِنْ خَلْفِهَا، وَعَنْ يَمِينِهَا وَعَنْ شِمَالِهَا، وَمِنْ فَوْقِهَا',e:'O Allah, protect her from in front of her and from behind her, from her right and from her left, and from above her.'},
+ {t:'For feeling held',a:'اللَّهُمَّ كُنْ لَهَا وَلِيًّا وَنَصِيرًا، وَاجْبُرْ كَسْرَهَا، وَاجْعَلْهَا دَائِمًا فِي رِعَايَتِكَ',e:'O Allah, be her guardian and her helper, heal what is broken in her, and keep her always in Your care.'},
+ {t:'For success in life and studies',a:'اللَّهُمَّ وَفِّقْهَا فِي دِرَاسَتِهَا وَحَيَاتِهَا، وَافْتَحْ لَهَا أَبْوَابَ الْخَيْرِ، وَارْزُقْهَا عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا',e:'O Allah, grant her success in her studies and in her life, open the doors of goodness for her, and give her beneficial knowledge, good provision, and accepted deeds.'},
+ {t:'For your beautiful future',a:'اللَّهُمَّ اكْتُبْ لَهَا مُسْتَقْبَلًا جَمِيلًا يَسُرُّ قَلْبَهَا، وَارْزُقْهَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً',e:'O Allah, write for her a beautiful future that delights her heart, and give her good in this world and good in the Hereafter.'},
+ {t:'For us, together',a:'اللَّهُمَّ أَلِّفْ بَيْنَ قَلْبَيْنَا، وَاجْمَعْ بَيْنَنَا فِي الدُّنْيَا بِالْحَلَالِ، وَبَارِكْ لَنَا فِي بَعْضِنَا، وَاجْعَلْنَا قُرَّةَ عَيْنٍ لِبَعْضِنَا، وَاجْمَعْنَا فِي الْجَنَّةِ',e:'O Allah, join our two hearts, bring us together in this life in what is halal, bless us in one another, make us a comfort to each other’s eyes, and gather us in Paradise.'}];
+let di=0;const box=$('#duaBox'),dots=$('#dots');
+duas.forEach((_,i)=>{const d=document.createElement('i');d.onclick=()=>show(i);dots.appendChild(d);});
+function show(i){di=(i+duas.length)%duas.length;box.classList.add('swap');
+ setTimeout(()=>{const d=duas[di];$('#duaTag').textContent=d.t;$('#duaAr').textContent=d.a;$('#duaEn').textContent=d.e;
+  [...dots.children].forEach((x,k)=>x.classList.toggle('on',k===di));box.classList.remove('swap');},350);}
+$('#prev').onclick=()=>show(di-1);$('#next').onclick=()=>show(di+1);show(0);
 
-    document.getElementById("intro").style.display = "none";
-    document.getElementById("choices").style.display = "block";
-
-    hearts();
-}
-
-// SHOW MESSAGES
-
-function showMessage(choice) {
-
-    if (!visited.includes(choice)) {
-        visited.push(choice);
-    }
-
-    document.getElementById("choices").style.display = "none";
-    document.getElementById("message").style.display = "block";
-
-    document.getElementById("messageTitle").innerText = titles[choice];
-    document.getElementById("messageText").innerText = messages[choice];
-
-    if (visited.length === 6) {
-        document.getElementById("secretButton").style.display = "inline-block";
-    }
-
-    hearts();
-}
-
-// FIRST SECRET
-
-function showSecret() {
-    document.getElementById("choices").style.display = "none";
-    document.getElementById("secret").style.display = "block";
-
-    hearts();
-    hearts();
-}
-
-// SHOW SECOND PASSWORD SCREEN
-
-function showFinalSecret() {
-    document.getElementById("secret").style.display = "none";
-    document.getElementById("finalLock").style.display = "block";
-
-    document.getElementById("finalPassword").value = "";
-    document.getElementById("finalError").style.display = "none";
-
-    hearts();
-}
-
-// UNLOCK FINAL MESSAGE
-
-function unlockFinal(event) {
-    event.preventDefault();
-
-    const entered =
-        document.getElementById("finalPassword").value;
-
-    if (entered === finalPassword) {
-
-        document.getElementById("finalLock").style.display = "none";
-        document.getElementById("finalSecret").style.display = "block";
-
-        // Change song when final message is revealed
-        changeMusic();
-
-        hearts();
-        hearts();
-        hearts();
-
-    } else {
-
-        document.getElementById("finalError").style.display = "block";
-
-        document.getElementById("finalPassword").value = "";
-        document.getElementById("finalPassword").focus();
-    }
-}
-
-// BACK TO CHOICES
-
-function back() {
-    document.getElementById("message").style.display = "none";
-    document.getElementById("secret").style.display = "none";
-    document.getElementById("finalLock").style.display = "none";
-    document.getElementById("finalSecret").style.display = "none";
-
-    document.getElementById("choices").style.display = "block";
-}
-
-function backToChoices() {
-    back();
-}
-
-// FLOATING HEARTS
-
-function hearts() {
-
-    for (let i = 0; i < 12; i++) {
-
-        setTimeout(() => {
-
-            const heart = document.createElement("div");
-
-            heart.className = "floating";
-
-            heart.innerHTML = ["♥", "♡", "✨", "💗"][
-                Math.floor(Math.random() * 4)
-            ];
-
-            heart.style.left = Math.random() * 100 + "vw";
-            heart.style.animationDuration =
-                (3 + Math.random() * 3) + "s";
-
-            document.body.appendChild(heart);
-
-            setTimeout(() => heart.remove(), 6000);
-
-        }, i * 150);
-    }
-}
-
+/* ---------- Mommy + finale ---------- */
+$('#mommy').onclick=()=>{$('#modal').classList.add('open');burst(30);};
+$('#close').onclick=()=>$('#modal').classList.remove('open');
+$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('open')};
+$('#hearts').onclick=()=>{burst(45);toast("Sending you the biggest, warmest hug. I love you, Ayah. 💜");};
+})();
 </script>
-
 </body>
 </html>

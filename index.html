@@ -10,7 +10,7 @@
 :root{--ink:#f5eefc;--soft:#cdbbea;--pink:#ff9ecb;--lav:#b79cff;--glow:0 0 18px rgba(255,158,203,.65);}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-html{background:#1d1250;-webkit-text-size-adjust:100%}
+html{overflow-x:hidden;background:#1d1250;-webkit-text-size-adjust:100%}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,#0b0b2b 0%,#1d1250 35%,#3a1b6b 70%,#5b2a7e 100%)}
 body{min-height:100vh;color:var(--ink);-webkit-tap-highlight-color:transparent;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.2rem;line-height:1.7;
 overflow-x:hidden}
@@ -29,7 +29,7 @@ background:linear-gradient(135deg,#ff82b8,#9b7bff);box-shadow:0 0 25px rgba(255,
 .btn:hover{transform:scale(1.07);box-shadow:0 0 40px rgba(255,130,184,.9)}
 .btn:active{transform:scale(.97)}
 @keyframes pulse{50%{box-shadow:0 0 45px rgba(183,156,255,.9)}}
-.reveal{opacity:0;transform:translateY(30px);transition:opacity 1.2s ease,transform 1.2s ease}
+.reveal{width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(30px);transition:opacity 1.2s ease,transform 1.2s ease}
 .reveal.show{opacity:1;transform:none}
 #main{display:none}
 #intro.hide{opacity:0;transition:opacity 1.2s;pointer-events:none}
@@ -44,7 +44,7 @@ background:linear-gradient(135deg,#ff82b8,#9b7bff);box-shadow:0 0 25px rgba(255,
 .star.found{color:var(--pink);text-shadow:0 0 18px var(--pink);animation:none}
 @keyframes tw{50%{opacity:.35;transform:scale(.8)}}
 .counter{color:var(--soft);font-style:italic}
-.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;max-width:54rem;width:100%;margin-top:1.5rem}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:1.2rem;max-width:54rem;width:100%;margin-top:1.5rem}
 .pillars .card{text-align:center;font-size:1.15rem}
 .dua-ar{font-family:'Amiri','Traditional Arabic',serif;direction:rtl;font-size:clamp(1.7rem,5.5vw,2.5rem);line-height:2.1;color:#fff;text-shadow:0 0 14px rgba(183,156,255,.8);margin-bottom:.8rem}
 .dua-en{color:var(--soft);font-style:italic}

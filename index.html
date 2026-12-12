@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>For Ayah ♡</title>
+<title>For Aya ♡</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -88,11 +88,11 @@ background:rgba(40,20,90,.92);border:1px solid var(--pink);box-shadow:var(--glow
 <section id="s1">
   <div class="reveal">
     <h2>A letter, just for you</h2>
-    <p class="sub">Take your time, Ayah. There's no rush here.</p>
+    <p class="sub">Take your time, Aya. There's no rush here.</p>
     <button class="btn" id="openLetter">Open the letter 💌</button>
   </div>
   <div class="card" id="letter">
-    <p>My Ayah,</p>
+    <p>My Aya,</p>
     <p>I'm writing this because some things are easier to say when you can read them slowly, at your own pace, without having to put on a brave face for anyone.</p>
     <p>I care about you more than I know how to explain. Whatever hurts you matters to me, and watching you struggle hurts me too, because I love you so much. I wish I could take some of the weight and carry it for you.</p>
     <p>You don't have to be strong all the time. You're allowed to have heavy days. You don't have to smile through them or pretend you're fine. With me, you never have to pretend.</p>
@@ -147,7 +147,7 @@ background:rgba(40,20,90,.92);border:1px solid var(--pink);box-shadow:var(--glow
 
 <section id="s6">
   <div class="reveal">
-    <p class="final">You don't have to have everything figured out right now, <b>Yuyu</b>.<br>I believe in you, I'm proud of you, and I'll keep reminding you how wonderful you are until you can see it yourself.<br>Your past doesn't take away the beautiful future you deserve.<br><br><b>I love you, Ayah.</b> ♡</p>
+    <p class="final">You don't have to have everything figured out right now, <b>Yuyu</b>.<br>I believe in you, I'm proud of you, and I'll keep reminding you how wonderful you are until you can see it yourself.<br>Your past doesn't take away the beautiful future you deserve.<br><br><b>I love you, Aya.</b> ♡</p>
     <button class="btn" id="hearts" style="margin-top:2.5rem">Send you a hug 🤗</button>
   </div>
 </section>
@@ -156,7 +156,7 @@ background:rgba(40,20,90,.92);border:1px solid var(--pink);box-shadow:var(--glow
 <div class="modal" id="modal">
   <div class="card">
     <h2>Hi Mommy 🥹</h2>
-    <p style="margin-bottom:1rem">Yes, you. My Mommy. My Yuyu. My Ayah, with all your names and every version of you.</p>
+    <p style="margin-bottom:1rem">Yes, you. My Mommy. My Yuyu. My Aya, with all your names and every version of you.</p>
     <p style="margin-bottom:1.4rem">You're my favorite person to talk to, my favorite smile, my favorite home. Drink some water, eat something yummy, and remember that I'm always on your side. I love you so much. 💜</p>
     <button class="btn" id="close">Okay, I'm smiling 🥰</button>
   </div>
@@ -227,7 +227,7 @@ msgs.forEach((m,i)=>{const b=document.createElement('button');b.className='star'
 
 /* ---------- Duas ---------- */
 const duas=[
- {t:'For your peace of mind',a:'اللَّهُمَّ ارْزُقْ آيَةَ طُمَأْنِينَةَ الْقَلْبِ وَرَاحَةَ الْبَالِ، وَأَنْزِلْ عَلَيْهَا سَكِينَتَكَ',e:'O Allah, grant my Ayah a heart at ease and a peaceful mind, and send Your stillness down upon her.'},
+ {t:'For your peace of mind',a:'اللَّهُمَّ ارْزُقْ آيَةَ طُمَأْنِينَةَ الْقَلْبِ وَرَاحَةَ الْبَالِ، وَأَنْزِلْ عَلَيْهَا سَكِينَتَكَ',e:'O Allah, grant my Aya a heart at ease and a peaceful mind, and send Your stillness down upon her.'},
  {t:'For your joy',a:'اللَّهُمَّ أَسْعِدْهَا وَافْرِحْ قَلْبَهَا، وَأَبْدِلْ حُزْنَهَا فَرَحًا وَضِيقَهَا سَعَةً',e:'O Allah, make her happy and gladden her heart. Turn her sadness into joy and her tightness into ease.'},
  {t:'For your calm heart',a:'اللَّهُمَّ اشْرَحْ صَدْرَهَا، وَيَسِّرْ لَهَا أَمْرَهَا، وَأَذْهِبْ عَنْهَا الْهَمَّ وَالْحَزَنَ',e:'O Allah, open her heart, make her path easy, and take every worry and sorrow away from her.'},
  {t:'For your strength',a:'اللَّهُمَّ قَوِّهَا وَثَبِّتْهَا، وَاجْبُرْ خَاطِرَهَا، وَلَا تَكِلْهَا إِلَى نَفْسِهَا طَرْفَةَ عَيْنٍ',e:'O Allah, strengthen her and keep her steady, mend her heart, and never leave her to herself, not even for the blink of an eye.'},
@@ -247,7 +247,7 @@ $('#prev').onclick=()=>show(di-1);$('#next').onclick=()=>show(di+1);show(0);
 $('#mommy').onclick=()=>{$('#modal').classList.add('open');burst(30);};
 $('#close').onclick=()=>$('#modal').classList.remove('open');
 $('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('open')};
-$('#hearts').onclick=()=>{burst(45);toast("Sending you the biggest, warmest hug. I love you, Ayah. 💜");};
+$('#hearts').onclick=()=>{burst(45);toast("Sending you the biggest, warmest hug. I love you, Aya. 💜");};
 })();
 </script>
 </body>
